@@ -19,7 +19,7 @@ class clickloja1 extends StatelessWidget {
         primarySwatch: Colors.blue,
         scaffoldBackgroundColor: Colors.grey[200],
       ),
-      home: const HomeScreen(),
+      home: const SplashPage(),
     );
   }
 }

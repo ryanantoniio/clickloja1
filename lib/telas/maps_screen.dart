@@ -2,7 +2,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
-
 class MapsScreen extends StatefulWidget {
   const MapsScreen({super.key});
 
@@ -14,7 +13,7 @@ class MapsScreenState extends State<MapsScreen> {
   final Completer<GoogleMapController> _controller = Completer<GoogleMapController>();
 
   static const CameraPosition _kGooglePlex = CameraPosition(
-    target: LatLng(37.42796133580664, -122.085749655962),
+    target: LatLng(-9.845396, -36.662759),
     zoom: 14.4746,
   );
 
@@ -22,20 +21,25 @@ class MapsScreenState extends State<MapsScreen> {
     bearing: 192.8334901395799,
     target: LatLng(37.43296265331129, -122.08832357078792),
     tilt: 59.440717697143555,
-    zoom: 19.151926040649414,
+    zoom: 2,
   );
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Localização', style: TextStyle(color: Colors.black)),
+        title: const Text(
+          'Localização',
+          style: TextStyle(color: Colors.black),
+        ),
         backgroundColor: Colors.white,
+        elevation: 1,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Navigator.pop(context), // Volta para a tela do Carrinho e restaura a BottomBar
+          onPressed: () {
+            Navigator.pop(context);
+          },
         ),
-        elevation: 1,
       ),
       body: GoogleMap(
         mapType: MapType.hybrid,
