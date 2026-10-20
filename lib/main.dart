@@ -1,3 +1,5 @@
+import 'package:clickloja1/telas/home_screen.dart';
+import 'package:clickloja1/telas/maps_screen.dart';
 import 'package:flutter/material.dart';
 import 'telas/splash_page.dart';
 
@@ -17,7 +19,7 @@ class clickloja1 extends StatelessWidget {
         primarySwatch: Colors.blue,
         scaffoldBackgroundColor: Colors.grey[200],
       ),
-      home: const SplashPage(),
+      home: const HomeScreen(),
     );
   }
 }

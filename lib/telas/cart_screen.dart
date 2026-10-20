@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:clickloja1/database/carrinho_dao.dart';
 import 'package:clickloja1/domain/produto.dart';
+import 'package:clickloja1/telas/maps_screen.dart';
+
 
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
@@ -41,7 +43,23 @@ class _CartScreenState extends State<CartScreen> {
         ),
         backgroundColor: Colors.white,
         elevation: 0,
+
+          actions:[
+            IconButton(
+              icon: const Icon(Icons.map, color: Colors.black54),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const MapsScreen(),
+                  ),
+                );
+              },
+            ),
+          ]
       ),
+
+
       body: FutureBuilder<List<Produto>>(
         future: _futureCarrinho,
         builder: (context, resultado) {
