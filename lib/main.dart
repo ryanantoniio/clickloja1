@@ -1,3 +1,5 @@
+import 'package:clickloja1/telas/home_screen.dart';
+import 'package:clickloja1/telas/maps_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'provider/carrinho_provider.dart';
@@ -11,7 +13,6 @@ void main() {
 class clickloja1 extends StatelessWidget {
   const clickloja1({Key? key}) : super(key: key);
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MultiProvider(

@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:clickloja1/database/carrinho_dao.dart';
 import 'package:clickloja1/domain/produto.dart';
-import 'package:clickloja1/provider/carrinho_provider.dart';
 
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
@@ -22,19 +20,11 @@ class _CartScreenState extends State<CartScreen> {
   }
 
   void _carregarCarrinho() {
-    _futureCarrinho = _buscarECarregar();
-  }
-
-  Future<List<Produto>> _buscarECarregar() async {
-    final List<Produto> itens = await _dao.listarCarrinho();
-    if (!mounted) return itens;
-    context.read<CarrinhoProvider>().definir(itens.length);
-    return itens;
+    _futureCarrinho = _dao.listarCarrinho();
   }
 
   Future<void> _removerItem(int id) async {
     await _dao.remover(id);
-    if (!mounted) return;
     setState(() {
       _carregarCarrinho();
     });
