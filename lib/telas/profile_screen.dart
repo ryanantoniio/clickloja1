@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:clickloja1/database/shared_prefs.dart';
+import 'favoritos_screen.dart';
 import 'login_page.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -40,6 +41,18 @@ class ProfileScreen extends StatelessWidget {
           const ListTile(
             leading: Icon(Icons.favorite),
             title: Text('Lista de Desejos'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.favorite_border, color: Colors.pink),
+            title: const Text('Meus favoritos'),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const FavoritosScreen(),
+                ),
+              );
+            },
           ),
           const ListTile(
             leading: Icon(Icons.help),

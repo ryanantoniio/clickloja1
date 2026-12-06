@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../api/produtos_api.dart';
 import '../domain/produto.dart';
 
+// Tela que exibe a lista de produtos obtida da Fake API
 class ProdutosScreen extends StatefulWidget {
   const ProdutosScreen({super.key});
 
@@ -10,12 +11,16 @@ class ProdutosScreen extends StatefulWidget {
 }
 
 class _ProdutosScreenState extends State<ProdutosScreen> {
+  // Future que armazena a chamada assíncrona de produtos
   late Future<List<Produto>> _futureProdutos;
+
+  // Instância da API de produtos
   final ProdutosApi _api = ProdutosApi();
 
   @override
   void initState() {
     super.initState();
+    // Inicia a busca de produtos ao carregar a tela
     _futureProdutos = _api.listar();
   }
 
@@ -25,11 +30,16 @@ class _ProdutosScreenState extends State<ProdutosScreen> {
       appBar: AppBar(
         title: const Text('Produtos - Fake API'),
       ),
+      // Aguarda o resultado do Future e exibe a lista ou loading
       body: FutureBuilder<List<Produto>>(
         future: _futureProdutos,
         builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            return const Center(child: Text('Erro ao carregar dados'));
+          }
           if (snapshot.hasData) {
             final produtos = snapshot.data!;
+            // Renderiza cada produto como um card com imagem e preço
             return ListView.builder(
               padding: const EdgeInsets.all(16),
               itemCount: produtos.length,
@@ -42,6 +52,7 @@ class _ProdutosScreenState extends State<ProdutosScreen> {
                   ),
                   child: Row(
                     children: [
+                      // Imagem do produto com fallback para ícone
                       ClipRRect(
                         borderRadius: const BorderRadius.horizontal(
                           left: Radius.circular(12),
@@ -64,6 +75,7 @@ class _ProdutosScreenState extends State<ProdutosScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+                              // Título do produto com limite de 2 linhas
                               Text(
                                 produto.titulo,
                                 style: const TextStyle(
@@ -74,6 +86,7 @@ class _ProdutosScreenState extends State<ProdutosScreen> {
                                 overflow: TextOverflow.ellipsis,
                               ),
                               const SizedBox(height: 6),
+                              // Preço formatado em reais
                               Text(
                                 'R\$ ${produto.preco.toStringAsFixed(2).replaceAll('.', ',')}',
                                 style: const TextStyle(
@@ -92,6 +105,7 @@ class _ProdutosScreenState extends State<ProdutosScreen> {
               },
             );
           }
+          // Exibe indicador de carregamento enquanto aguarda resposta
           return const Center(child: CircularProgressIndicator());
         },
       ),

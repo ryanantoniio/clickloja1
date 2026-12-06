@@ -1,10 +1,12 @@
+// Modelo de domínio que representa um produto da loja externa (Fake Store API)
 class ProdutoLoja {
-  late int id;
-  late String title;
-  late double price;
-  late String category;
-  late String image;
+  late int id;         // Identificador único do produto
+  late String title;   // Título/nome do produto
+  late double price;   // Preço do produto
+  late String category; // Categoria do produto
+  late String image;   // URL da imagem do produto
 
+  // Construtor principal com todos os campos obrigatórios
   ProdutoLoja({
     required this.id,
     required this.title,
@@ -13,6 +15,7 @@ class ProdutoLoja {
     required this.image,
   });
 
+  // Converte um mapa JSON em objeto ProdutoLoja
   ProdutoLoja.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     title = json['title'];

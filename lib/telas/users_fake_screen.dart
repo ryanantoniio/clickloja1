@@ -28,6 +28,9 @@ class _UsersFakeScreenState extends State<UsersFakeScreen> {
       body: FutureBuilder<List<User>>(
         future: _futureUsers,
         builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            return const Center(child: Text('Erro ao carregar dados'));
+          }
           if (snapshot.hasData) {
             final users = snapshot.data!;
             return ListView.builder(

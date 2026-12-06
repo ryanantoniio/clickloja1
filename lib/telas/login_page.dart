@@ -23,16 +23,21 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Future<void> _entrar() async {
-    final bool sucesso = await UserApi().login(
-      userController.text,
-      passwordController.text,
-    );
-    if (sucesso) {
-      await SharedPrefs().setUserStatus(true);
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => const MainNavigation()),
+    try {
+      final bool sucesso = await UserApi().login(
+        userController.text,
+        passwordController.text,
       );
+      if (sucesso) {
+        await SharedPrefs().setUserStatus(true);
+        if (!mounted) return;
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const MainNavigation()),
+        );
+      }
+    } catch (_) {
+      // Sem internet ou falha na API: apenas não navega
     }
   }
 

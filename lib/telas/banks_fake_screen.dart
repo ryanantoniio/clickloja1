@@ -28,6 +28,9 @@ class _BanksFakeScreenState extends State<BanksFakeScreen> {
       body: FutureBuilder<List<Banco>>(
         future: _futureBancos,
         builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            return const Center(child: Text('Erro ao carregar dados'));
+          }
           if (snapshot.hasData) {
             final bancos = snapshot.data!;
             return ListView.builder(

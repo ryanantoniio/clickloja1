@@ -1,10 +1,12 @@
+// Modelo de domínio que representa um banco
 class Banco {
-  int? id;
-  late String nome;
-  late String codigo;
-  String? nomeCompleto;
-  String? ispb;
+  int? id;           // Identificador interno (opcional)
+  late String nome;  // Nome abreviado do banco
+  late String codigo; // Código do banco (ex: "001")
+  String? nomeCompleto; // Nome completo/razão social (opcional)
+  String? ispb;      // Código ISPB do banco (opcional)
 
+  // Construtor principal com campos obrigatórios e opcionais
   Banco({
     this.id,
     required this.nome,

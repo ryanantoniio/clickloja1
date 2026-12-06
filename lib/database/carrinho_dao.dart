@@ -29,4 +29,11 @@ class CarrinhoDao {
 
     await db.delete('CARRINHO', where: 'id = ?', whereArgs: [id]);
   }
+
+  Future<int> contarItens() async {
+    Database db = await DBHelper().initDB();
+
+    final result = await db.rawQuery('SELECT COUNT(*) FROM CARRINHO;');
+    return Sqflite.firstIntValue(result) ?? 0;
+  }
 }

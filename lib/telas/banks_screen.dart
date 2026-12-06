@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../api/banks_api.dart';
 import '../domain/banco.dart';
 
+// Tela que exibe a lista de bancos obtida da BrasilAPI
 class BanksScreen extends StatefulWidget {
   const BanksScreen({super.key});
 
@@ -10,12 +11,16 @@ class BanksScreen extends StatefulWidget {
 }
 
 class _BanksScreenState extends State<BanksScreen> {
+  // Future que armazena a chamada assíncrona de bancos
   late Future<List<Banco>> _futureBancos;
+
+  // Instância da API de bancos
   final BanksApi _api = BanksApi();
 
   @override
   void initState() {
     super.initState();
+    // Inicia a busca de bancos ao carregar a tela
     _futureBancos = _api.listar();
   }
 
@@ -25,11 +30,13 @@ class _BanksScreenState extends State<BanksScreen> {
       appBar: AppBar(
         title: const Text('Bancos - BrasilAPI'),
       ),
+      // Aguarda o resultado do Future e exibe a lista ou loading
       body: FutureBuilder<List<Banco>>(
         future: _futureBancos,
         builder: (context, snapshot) {
           if (snapshot.hasData) {
             final bancos = snapshot.data!;
+            // Renderiza cada banco como um item de lista
             return ListView.builder(
               itemCount: bancos.length,
               itemBuilder: (context, index) {
@@ -47,6 +54,7 @@ class _BanksScreenState extends State<BanksScreen> {
               },
             );
           }
+          // Exibe indicador de carregamento enquanto aguarda resposta
           return const Center(child: CircularProgressIndicator());
         },
       ),

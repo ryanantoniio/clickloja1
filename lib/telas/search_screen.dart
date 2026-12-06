@@ -1,7 +1,10 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:clickloja1/database/produto_dao.dart';
 import 'package:clickloja1/domain/produto.dart';
+import 'package:clickloja1/provider/favoritos_provider.dart';
+import 'package:clickloja1/telas/favoritos_screen.dart';
 import 'package:clickloja1/telas/product_detail_screen.dart';
 
 class TelaPesquisa extends StatefulWidget {
@@ -56,6 +59,19 @@ class _TelaPesquisaState extends State<TelaPesquisa> {
           ),
         ),
         backgroundColor: Colors.white,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.favorite, color: Colors.pink),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const FavoritosScreen(),
+                ),
+              );
+            },
+          ),
+        ],
       ),
       body: FutureBuilder<List<Produto>>(
         future: _futureResultados,
@@ -78,12 +94,23 @@ class _TelaPesquisaState extends State<TelaPesquisa> {
             itemCount: resultados.length,
             itemBuilder: (context, index) {
               final Produto p = resultados[index];
+              final bool isFavorito =
+                  context.watch<FavoritosProvider>().isFavorito(p);
               return ListTile(
                 leading: const Icon(Icons.shopping_bag),
                 title: Text(p.titulo),
                 subtitle: Text(
                   'R\$ ${p.preco.toStringAsFixed(2).replaceAll('.', ',')}',
                   style: const TextStyle(color: Colors.green),
+                ),
+                trailing: IconButton(
+                  icon: Icon(
+                    isFavorito ? Icons.favorite : Icons.favorite_border,
+                    color: isFavorito ? Colors.pink : null,
+                  ),
+                  onPressed: () {
+                    context.read<FavoritosProvider>().toggleFavorito(p);
+                  },
                 ),
                 onTap: () {
                   Navigator.push(

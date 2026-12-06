@@ -4,7 +4,8 @@ import '../domain/produto_loja.dart';
 class FakeStoreApi {
   final Dio _dio = Dio();
 
-  static const String _url = 'https://fakestoreapi.com/products';
+  static const String _url =
+      'https://fakestoreapi.com/products';
 
   Future<List<ProdutoLoja>> listar() async {
     final Response response = await _dio.get(_url);
