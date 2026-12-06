@@ -8,8 +8,8 @@ List<dynamic> extrairLista(dynamic data, String chave) {
   if (decoded is List) {
     return decoded;
   }
-  if (decoded is Map) {
+  if (decoded is Map && decoded[chave] is List) {
     return decoded[chave] as List<dynamic>;
   }
-  throw Exception('Formato inesperado de resposta da API');
+  throw Exception('Resposta inesperada da API');
 }
