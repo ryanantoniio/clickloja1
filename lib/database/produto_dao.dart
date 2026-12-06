@@ -10,8 +10,6 @@ class ProdutoDao {
 
     List<Produto> listaProdutos = [];
     for (var json in listaResult) {
-      print(json);
-
       Produto p = Produto.fromJson(json);
       listaProdutos.add(p);
     }

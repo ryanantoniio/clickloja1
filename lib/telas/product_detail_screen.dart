@@ -309,7 +309,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
                         content: Text('Produto adicionado ao carrinho!'),
-                        duration: Duration(milliseconds: 1500),
+                        duration: Duration(milliseconds: 1000),
                       ),
                     );
                   },

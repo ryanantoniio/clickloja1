@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:clickloja1/provider/carrinho_provider.dart';
 import 'package:clickloja1/database/carrinho_dao.dart';
 import 'package:clickloja1/domain/produto.dart';
 
@@ -20,7 +22,13 @@ class _CartScreenState extends State<CartScreen> {
   }
 
   void _carregarCarrinho() {
-    _futureCarrinho = _dao.listarCarrinho();
+    _futureCarrinho = _dao.listarCarrinho().then((lista) {
+      // Registra a quantidade no Provider (lida pelo selo da aba Carrinho)
+      if (mounted) {
+        context.read<CarrinhoProvider>().definir(lista.length);
+      }
+      return lista;
+    });
   }
 
   Future<void> _removerItem(int id) async {

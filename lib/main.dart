@@ -5,11 +5,11 @@ import 'provider/favoritos_provider.dart';
 import 'telas/splash_page.dart';
 
 void main() {
-  runApp(const clickloja1());
+  runApp(const ClickLojaApp());
 }
 
-class clickloja1 extends StatelessWidget {
-  const clickloja1({Key? key}) : super(key: key);
+class ClickLojaApp extends StatelessWidget {
+  const ClickLojaApp({super.key});
 
   @override
   Widget build(BuildContext context) {
