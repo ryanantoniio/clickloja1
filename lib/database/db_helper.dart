@@ -33,7 +33,6 @@ class DBHelper {
 
     return db;
   }
-
   FutureOr<void> onCreateDB(Database db, int version) async {
     String sql = '''
       CREATE TABLE PRODUTO (
