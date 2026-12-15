@@ -51,6 +51,9 @@ class _FakeStoreScreenState extends State<FakeStoreScreen> {
               },
             );
           }
+          if (snapshot.hasError) {
+            return const Center(child: Text('Erro ao carregar dados'));
+          }
           return const Center(child: CircularProgressIndicator());
         },
       ),

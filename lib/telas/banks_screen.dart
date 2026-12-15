@@ -27,9 +27,7 @@ class _BanksScreenState extends State<BanksScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Bancos - BrasilAPI'),
-      ),
+      appBar: AppBar(title: const Text('Bancos - BrasilAPI')),
       // Aguarda o resultado do Future e exibe a lista ou loading
       body: FutureBuilder<List<Banco>>(
         future: _futureBancos,
@@ -42,17 +40,28 @@ class _BanksScreenState extends State<BanksScreen> {
               itemBuilder: (context, index) {
                 final banco = bancos[index];
                 return ListTile(
-                  leading: CircleAvatar(child: Text(banco.codigo.isEmpty ? '?' : banco.codigo)),
+                  leading: CircleAvatar(
+                    child: Text(banco.codigo.isEmpty ? '?' : banco.codigo),
+                  ),
                   title: Text(banco.nome),
                   subtitle: banco.nomeCompleto != null
                       ? Text(banco.nomeCompleto!)
                       : null,
                   trailing: banco.ispb != null
-                      ? Text(banco.ispb!, style: const TextStyle(fontSize: 11, color: Colors.grey))
+                      ? Text(
+                          banco.ispb!,
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: Colors.grey,
+                          ),
+                        )
                       : null,
                 );
               },
             );
+          }
+          if (snapshot.hasError) {
+            return const Center(child: Text('Erro ao carregar dados'));
           }
           // Exibe indicador de carregamento enquanto aguarda resposta
           return const Center(child: CircularProgressIndicator());
